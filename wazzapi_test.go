@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wazzapihq/wazzapi-go-sdk"
+	"github.com/wazzapihq/wazzapi-go"
 )
 
 type captured struct {

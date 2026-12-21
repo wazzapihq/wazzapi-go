@@ -36,11 +36,11 @@ Need an account? Sign up at <https://app.wazzapi.com> with your Google organizat
 ## Install
 
 ```bash
-go get github.com/wazzapihq/wazzapi-go-sdk
+go get github.com/wazzapihq/wazzapi-go
 ```
 
 ```go
-import "github.com/wazzapihq/wazzapi-go-sdk"
+import "github.com/wazzapihq/wazzapi-go"
 ```
 
 The package name is `wazzapi`.
@@ -74,7 +74,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/wazzapihq/wazzapi-go-sdk"
+	"github.com/wazzapihq/wazzapi-go"
 )
 
 func main() {

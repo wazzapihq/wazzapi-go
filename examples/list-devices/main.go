@@ -7,7 +7,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/wazzapihq/wazzapi-go-sdk"
+	"github.com/wazzapihq/wazzapi-go"
 )
 
 func main() {

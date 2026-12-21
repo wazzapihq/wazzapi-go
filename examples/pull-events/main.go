@@ -9,7 +9,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/wazzapihq/wazzapi-go-sdk"
+	"github.com/wazzapihq/wazzapi-go"
 )
 
 type memoryOffsets struct{ offset *int64 }
