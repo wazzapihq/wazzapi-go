@@ -208,6 +208,7 @@ http.HandleFunc("POST /webhooks", func(w http.ResponseWriter, r *http.Request) {
 | Event family | Event types | Field |
 | --- | --- | --- |
 | Message | `message.received`, `message.sent`, `message.delivered`, `message.read`, `message.failed` | `event.Message` |
+| Reaction | `message.reaction` | `event.Reaction` |
 | Device | `device.connected`, `device.disconnected` | `event.Device` |
 
 ## Pull events

@@ -64,6 +64,28 @@ type PublicWebhookMessageData struct {
 	BatchID           *string `json:"batch_id,omitempty"`
 }
 
+type PublicWebhookReactionData struct {
+	DeviceID                string  `json:"device_id"`
+	WhatsAppAccountID       string  `json:"whatsapp_account_id"`
+	AccountName             *string `json:"account_name,omitempty"`
+	ConversationID          *string `json:"conversation_id,omitempty"`
+	ChatJID                 *string `json:"chat_jid,omitempty"`
+	ChatType                *string `json:"chat_type,omitempty"`
+	GroupJID                *string `json:"group_jid,omitempty"`
+	Sender                  string  `json:"sender"`
+	PhoneNumber             *string `json:"phone_number,omitempty"`
+	SenderLID               *string `json:"sender_lid,omitempty"`
+	PhoneResolved           *bool   `json:"phone_resolved,omitempty"`
+	SenderName              *string `json:"sender_name,omitempty"`
+	TargetMessageID         *string `json:"target_message_id,omitempty"`
+	TargetWhatsAppMessageID *string `json:"target_whatsapp_message_id,omitempty"`
+	TargetDirection         *string `json:"target_direction,omitempty"`
+	ReactionMessageID       *string `json:"reaction_message_id,omitempty"`
+	Emoji                   string  `json:"emoji"`
+	Action                  string  `json:"action"`
+	Timestamp               Time    `json:"timestamp"`
+}
+
 type PublicWebhookDeviceData struct {
 	MessageID         string  `json:"message_id"`
 	WhatsAppMessageID *string `json:"whatsapp_message_id,omitempty"`
@@ -83,8 +105,8 @@ type PublicWebhookDeviceData struct {
 	BatchID           *string `json:"batch_id,omitempty"`
 }
 
-// WebhookEvent is a verified webhook delivery. Exactly one of Message and
-// Device is set, chosen by the event_type prefix ("message." or "device.").
+// WebhookEvent is a verified webhook delivery. Exactly one of Message,
+// Reaction, and Device is set, chosen by event_type.
 type WebhookEvent struct {
 	ID                 string  `json:"id"`
 	EventType          string  `json:"event_type"`
@@ -96,8 +118,9 @@ type WebhookEvent struct {
 	Sequence           *int64  `json:"sequence,omitempty"`
 	PullSubscriptionID *string `json:"pull_subscription_id,omitempty"`
 
-	Message *PublicWebhookMessageData `json:"-"`
-	Device  *PublicWebhookDeviceData  `json:"-"`
+	Message  *PublicWebhookMessageData  `json:"-"`
+	Reaction *PublicWebhookReactionData `json:"-"`
+	Device   *PublicWebhookDeviceData   `json:"-"`
 	// Raw is the data object as sent.
 	Raw json.RawMessage `json:"data"`
 }
@@ -145,6 +168,9 @@ func (h WebhookHandler) Parse(body []byte) (*WebhookEvent, error) {
 	switch {
 	case event.EventType == "":
 		return nil, fmt.Errorf("%w: missing event_type", ErrWebhookParse)
+	case event.EventType == "message.reaction":
+		event.Reaction = &PublicWebhookReactionData{}
+		err = json.Unmarshal(event.Raw, event.Reaction)
 	case strings.HasPrefix(event.EventType, "message."):
 		event.Message = &PublicWebhookMessageData{}
 		err = json.Unmarshal(event.Raw, event.Message)
