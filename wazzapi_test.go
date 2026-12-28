@@ -187,6 +187,19 @@ func TestWebhookVerifyAndParse(t *testing.T) {
 	if _, err := wazzapi.ParseWebhook(body, header, "secret"); !errors.Is(err, wazzapi.ErrWebhookVerification) {
 		t.Fatalf("mismatched event header: %v", err)
 	}
+
+	reactionBody := []byte(`{"id":"w2","event_type":"message.reaction","timestamp":"2026-12-26T11:59:00Z","organization_id":"o","webhook_id":"h","data":{"device_id":"a","whatsapp_account_id":"a","sender":"6281234567890","target_whatsapp_message_id":"3EB0A1","emoji":"👍","action":"added","timestamp":"2026-12-26T11:59:00Z"}}`)
+	reactionHeader := http.Header{}
+	reactionHeader.Set(wazzapi.SignatureHeader, wazzapi.GenerateWebhookSignature(reactionBody, "secret"))
+	reactionHeader.Set(wazzapi.EventHeader, "message.reaction")
+	reactionHeader.Set(wazzapi.EventIDHeader, "w2")
+	reactionEvent, err := wazzapi.ParseWebhook(reactionBody, reactionHeader, "secret")
+	if err != nil || reactionEvent.Reaction == nil || reactionEvent.Message != nil || reactionEvent.Device != nil {
+		t.Fatalf("reaction event %+v err %v", reactionEvent, err)
+	}
+	if reactionEvent.Reaction.Sender != "6281234567890" || reactionEvent.Reaction.Emoji != "👍" || reactionEvent.Reaction.Action != "added" {
+		t.Fatalf("unexpected reaction data: %+v", reactionEvent.Reaction)
+	}
 }
 
 func TestDownloadMediaDecryptsAndVerifiesHashes(t *testing.T) {
