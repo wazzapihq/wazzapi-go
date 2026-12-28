@@ -24,7 +24,7 @@ import (
 )
 
 const (
-	Version        = "0.1.0"
+	Version        = "0.2.0"
 	DefaultBaseURL = "https://api.wazzapi.com"
 	DefaultTimeout = 30 * time.Second
 )
